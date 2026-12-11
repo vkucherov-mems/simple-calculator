@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      font: 1rem system-ui, sans-serif;
+      color: #172033;
+      background: #f2f5fa;
+    }
+    main {
+      width: min(100%, 24rem);
+      padding: 2rem;
+      border-radius: 1rem;
+      background: white;
+      box-shadow: 0 1rem 3rem #1720331a;
+    }
+    h1 { margin: 0 0 1.5rem; font-size: 1.5rem; }
+    label { display: block; margin: 1rem 0 0.4rem; font-weight: 600; }
+    input, select, button {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #aeb8c8;
+      border-radius: 0.5rem;
+      font: inherit;
+    }
+    button {
+      margin-top: 1.5rem;
+      border: 0;
+      color: white;
+      background: #2456c4;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #19449e; }
+    :focus-visible { outline: 3px solid #e29b1f; outline-offset: 2px; }
+    #result { min-height: 1.5em; margin: 1.25rem 0 0; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Simple Calculator</h1>
+    <form id="calculator">
+      <label for="first">First number</label>
+      <input id="first" type="number" step="any" required>
+
+      <label for="operation">Operation</label>
+      <select id="operation">
+        <option value="add">Add (+)</option>
+        <option value="subtract">Subtract (-)</option>
+        <option value="multiply">Multiply (&times;)</option>
+        <option value="divide">Divide (&divide;)</option>
+      </select>
+
+      <label for="second">Second number</label>
+      <input id="second" type="number" step="any" required>
+      <button type="submit">Calculate</button>
+    </form>
+    <p id="result" role="status" aria-live="polite"></p>
+  </main>
+  <script>
+    const form = document.getElementById('calculator');
+    const first = document.getElementById('first');
+    const second = document.getElementById('second');
+    const operation = document.getElementById('operation');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const a = first.valueAsNumber;
+      const b = second.valueAsNumber;
+
+      if (!Number.isFinite(a) || !Number.isFinite(b)) {
+        result.textContent = 'Please enter two valid numbers.';
+        return;
+      }
+      if (operation.value === 'divide' && b === 0) {
+        result.textContent = 'Cannot divide by zero.';
+        return;
+      }
+
+      let answer;
+      switch (operation.value) {
+        case 'add': answer = a + b; break;
+        case 'subtract': answer = a - b; break;
+        case 'multiply': answer = a * b; break;
+        case 'divide': answer = a / b; break;
+      }
+      result.textContent = Number.isFinite(answer)
+        ? `Result: ${answer}`
+        : 'Result is too large to display.';
+    });
+  </script>
+</body>
+</html>
